@@ -55,4 +55,35 @@ Start both subagents together and wait for both reports. If the harness has no s
 
 Show the two reports under `## Standards` and `## Plan`, lightly cleaned, never merged or re-ranked: keeping the axes apart stops a pass on one from hiding a failure on the other.
 
-End with one line: the number of findings on each axis and the worst finding within each.
+Follow them with one line: the number of findings on each axis and the worst finding within each.
+
+End with `## PR Response`: the same findings rewritten as PR comments the user can paste one at a time. Every finding from both reports lands in exactly one group:
+
+- **Should fix before merge:** a bug, a plan item missing or built wrong, or a **hard** rule break.
+- **Worth discussing:** a question for the author or product owner: behaviour the plan didn't ask for, an unconfirmed assumption, a design choice.
+- **Nits:** judgement-call smells and small cleanups.
+
+```
+**Should fix before merge**
+
+1. Short plain title
+_path/to/file.ts:77_
+One short paragraph to the author: the problem, its effect, then the fix or the question.
+
+**Worth discussing**
+
+2. ...
+
+**Nits**
+
+3. ...
+
+**Other notes**
+
+Plain prose for anything relevant that is not a comment on the code.
+```
+
+- Number straight through all groups, and leave out an empty group.
+- Put the location on its own italic line: `_a.ts:39 and b.ts:23_` for several, `_Same file, line 37_` for a repeat.
+- Write the title and body as plain prose, identifiers and paths included, so each item pastes cleanly into a PR comment.
+- **Other notes** holds what the groups don't: fixes to the PR description, a skipped Plan axis, axes that ran without subagents, disagreements between plan sources, what the reviewers confirmed works. Leave it out when empty.

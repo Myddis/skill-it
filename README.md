@@ -155,7 +155,7 @@ Click a skill to see its full guide.
 - **What it does:** Two subagents with fresh context review the diff in parallel. One checks coding rules, including leftover debug code: a built-in baseline plus the repo's own `CODING_STANDARDS.md` or `CONTRIBUTING.md`. The other checks the diff against the plan: anything missing, wrong, or not asked for.
 - **When to use it:** Before committing or opening a PR, or whenever you want a second opinion on a branch.
 - **How to start it:** Auto, or typed: `/skill-it:review-it`. `implement-it` and `delegate-it` run it for you.
-- **What you get:** Two lists of findings, one for rules and one for the plan.
+- **What you get:** Two lists of findings, one for rules and one for the plan, then the same findings as PR comments grouped into Should fix before merge, Worth discussing and Nits.
 - **Works with:** `implement-it`, `delegate-it`.
 
 </details>
