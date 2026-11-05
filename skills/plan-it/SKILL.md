@@ -25,8 +25,9 @@ Work in **rounds**. Each round, ask the whole frontier, wait for the answers, re
 Ask through the harness's **question tool** when it has one (Claude Code's `AskUserQuestion`, or the equivalent picker elsewhere), so the user answers by clicking:
 
 - **One decision per question**, phrased as a short question ending in `?`, with a 1-2 word header.
-- **2-4 options**, each a concrete alternative: a short label plus a one-line description of what it means or costs. Turn a yes/no into the real alternatives ("Server-side merge" vs "Keep whole-state writes").
+- **As many options as the decision really has**, each a concrete alternative: a short label plus a one-line description of what it means or costs. Turn a yes/no into the real alternatives ("Server-side merge" vs "Keep whole-state writes").
 - **Recommended option first**, with " (Recommended)" at the end of its label.
+- **"Not sure" last, on top of the real options**, described as "I'm not sure; look into it and explain it more simply". When the real options plus "Not sure" exceed the tool's option limit (4 in Claude Code), ask that question in text instead. When the user picks it, dig into the question yourself, then ask it again next round in plainer words, with the missing context and what each option would mean for them.
 - **Multi-select** when the options can combine (which edge cases to handle, which screens change).
 - The tool adds an "Other" choice for free answers; leave it out of your options.
 - Batch up to the tool's limit per call (4 questions in Claude Code), and use several calls when the frontier is larger.
@@ -38,6 +39,7 @@ Without a question tool, ask in text, compactly:
 **1. <question>?**
   a) <option> (recommended): <one line>
   b) <option>: <one line>
+  c) Not sure: look into it and explain it more simply
 ```
 
 and tell the user they can answer like "1a, 2b, 3: <own words>".

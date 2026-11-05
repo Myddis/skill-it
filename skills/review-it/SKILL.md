@@ -57,13 +57,19 @@ Show the two reports under `## Standards` and `## Plan`, lightly cleaned, never 
 
 Follow them with one line: the number of findings on each axis and the worst finding within each.
 
-End with `## PR Response`: the same findings rewritten as PR comments the user can paste one at a time. Every finding from both reports lands in exactly one group:
+End with `## PR Response`: one comment the user pastes into the PR as is, written inside a single ` ```markdown ` fence so the raw markdown survives copying. It carries every finding that asks something of the author, each in exactly one group:
 
 - **Should fix before merge:** a bug, a plan item missing or built wrong, or a **hard** rule break.
-- **Worth discussing:** a question for the author or product owner: behaviour the plan didn't ask for, an unconfirmed assumption, a design choice.
+- **Worth discussing:** a question for the author or product owner: an unconfirmed assumption, a design choice, or behaviour the plan didn't ask for that carries a risk.
 - **Nits:** judgement-call smells and small cleanups.
 
-```
+A Plan finding that only records sensible work beyond the plan stays in the Plan report.
+
+````
+```markdown
+Check for any relevant comments here from Claude.
+
+
 **Should fix before merge**
 
 1. Short plain title
@@ -77,13 +83,12 @@ One short paragraph to the author: the problem, its effect, then the fix or the 
 **Nits**
 
 3. ...
-
-**Other notes**
-
-Plain prose for anything relevant that is not a comment on the code.
 ```
+````
 
+- Open with one line to the author, then the groups.
 - Number straight through all groups, and leave out an empty group.
-- Put the location on its own italic line: `_a.ts:39 and b.ts:23_` for several, `_Same file, line 37_` for a repeat.
-- Write the title and body as plain prose, identifiers and paths included, so each item pastes cleanly into a PR comment.
-- **Other notes** holds what the groups don't: fixes to the PR description, a skipped Plan axis, axes that ran without subagents, disagreements between plan sources, what the reviewers confirmed works. Leave it out when empty.
+- Put the location on its own italic line: the full repo path the first time a file appears, the file name alone after that, `_a.ts:39 and b.ts:23_` for several, `_Same file, line 37_` for the previous item's file.
+- Write the title and body as plain prose, with identifiers and paths as bare words, so the comment reads cleanly on the PR.
+
+After the fence, write **Other notes** to the user in plain prose: fixes to the PR description, a skipped Plan axis, axes that ran without subagents, disagreements between plan sources, what the reviewers confirmed works. Leave it out when empty.
