@@ -42,6 +42,7 @@ A team skill set for Claude Code, Codex, Cursor and Copilot, shipped as a Claude
 | `pr-it` | `pr` | typed | Write the PR body. Does not open the PR. |
 | `prototype-it` | `prototype` (heavily rewritten) | typed | Capture a running page into a self-contained HTML prototype a PM can iterate on and share. |
 | `explain-it` | `wait-what` | auto | Re-explain the last message simply, with the missing context. |
+| `summarize-it` | new | auto | Cut a long or complex text down to its gist: one bottom line and a few bullets, for a non-technical reader. |
 | `visualize-it` | new | auto | Draw a process or system as a Mermaid diagram: an HTML page when explaining, a Markdown block in the repo when documenting. |
 | `delegate-it` | `to-tickets` + `implement-spec` | typed | Split a large plan into tasks with blocking edges, then run implementer subagents across the ready tasks (each removes its `[TEMP-…]` lines before committing its task), then `review-it`. |
 | `debug-it` | `diagnosing-bugs` | auto | Build a failing feedback loop first, then reproduce, hypothesise, instrument, fix, regression-test. |
@@ -73,7 +74,7 @@ flowchart LR
   class proto,explore,plan,impl,review,deleg,dreview,pr work
 ```
 
-Anytime: debug-it · explain-it · visualize-it · research-it · handoff-it · retro-it
+Anytime: debug-it · explain-it · summarize-it · visualize-it · research-it · handoff-it · retro-it
 
 ## Repo layout
 
@@ -110,7 +111,7 @@ docs/research/<topic>.md   # research not tied to a plan
 
 1. Scaffold: git init, GitHub repo `skill-it`, manifests, LICENSE, AGENTS.md, README, `writing-for-agents`. Validate with `claude plugin validate . --strict`.
 2. Core loop: `plan-it`, `tdd`, `implement-it`, `review-it`, `clean-it`, `pr-it`. Try on one real feature.
-3. Helpers: `explain-it`, `debug-it`, `handoff-it`, `research-it`, `retro-it`, `visualize-it`.
+3. Helpers: `explain-it`, `summarize-it`, `debug-it`, `handoff-it`, `research-it`, `retro-it`, `visualize-it`.
 4. `delegate-it`.
 5. `prototype-it` (most novel; needs browser capture tested per harness).
 6. Uninstall `mattpocock-skills` plugin to avoid duplicate skills.

@@ -202,7 +202,18 @@ Click a skill to see its full guide.
 - **When to use it:** A reply did not make sense to you.
 - **How to start it:** Auto, or typed: `/skill-it:explain-it`.
 - **What you get:** A simpler explanation in chat.
-- **Works with:** `visualize-it`, when a picture would explain it better.
+- **Works with:** `visualize-it`, when a picture would explain it better; `summarize-it`, when you only need the gist.
+
+</details>
+
+<details>
+<summary><b><a href="./skills/summarize-it/SKILL.md">summarize-it</a></b>: Cuts a long or complex text down to its gist.</summary>
+
+- **What it does:** Boils the last message, an earlier message, pasted text, a file or a link down to one bottom-line sentence and 3-5 short bullets, in everyday words, keeping the names, numbers and paths you need to act. Ends with anything waiting on you and any warnings.
+- **When to use it:** A reply, thread or document is too long or technical to read in full.
+- **How to start it:** Auto, or typed: `/skill-it:summarize-it`.
+- **What you get:** A short summary in chat.
+- **Works with:** `explain-it`, when you need the full detail explained instead.
 
 </details>
 

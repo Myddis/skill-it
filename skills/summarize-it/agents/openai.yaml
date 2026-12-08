@@ -1,0 +1,3 @@
+interface:
+  display_name: "Summarize It"
+  short_description: "Cut a long text down to its gist in plain words"
