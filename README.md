@@ -218,6 +218,17 @@ Click a skill to see its full guide.
 </details>
 
 <details>
+<summary><b><a href="./skills/ticket-it/SKILL.md">ticket-it</a></b>: Drafts a Jira ticket from what you describe or the chat so far.</summary>
+
+- **What it does:** Writes a short title and a Markdown description that state the problem, never the fix. Always opens with Problem, then adds only the sections the ticket needs: Context, Steps to reproduce, Findings, Scope, Out of scope, Acceptance criteria, Open questions.
+- **When to use it:** You need a Jira ticket, story or bug report for something you described or discussed.
+- **How to start it:** Auto, or typed: `/skill-it:ticket-it`.
+- **What you get:** A title and a description in chat, each in its own code block, ready to paste into Jira.
+- **Works with:** `debug-it` and `research-it`, whose findings feed the Findings section.
+
+</details>
+
+<details>
 <summary><b><a href="./skills/visualize-it/SKILL.md">visualize-it</a></b>: Draws a process or system as a Mermaid diagram.</summary>
 
 - **What it does:** Turns a process, architecture, sequence of calls, schema, lifecycle or roadmap into a Mermaid diagram (flowchart, sequence, ER, state or timeline), with flowchart nodes coloured by role. For a repo or service, it builds the diagram from the real code and config and lists anything it could not verify.

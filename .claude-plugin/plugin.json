@@ -1,6 +1,6 @@
 {
   "name": "skill-it",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Team agent skills: plan it, implement it, review it, PR it, prototype it.",
   "author": {
     "name": "Myddis"
@@ -17,6 +17,7 @@
     "./skills/debug-it",
     "./skills/explain-it",
     "./skills/summarize-it",
+    "./skills/ticket-it",
     "./skills/visualize-it",
     "./skills/research-it",
     "./skills/handoff-it",

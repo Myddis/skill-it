@@ -43,6 +43,7 @@ A team skill set for Claude Code, Codex, Cursor and Copilot, shipped as a Claude
 | `prototype-it` | `prototype` (heavily rewritten) | typed | Capture a running page into a self-contained HTML prototype a PM can iterate on and share. |
 | `explain-it` | `wait-what` | auto | Re-explain the last message simply, with the missing context. |
 | `summarize-it` | new | auto | Cut a long or complex text down to its gist: one bottom line and a few bullets, for a non-technical reader. |
+| `ticket-it` | new | auto | Draft a Jira ticket (title plus paste-ready Markdown description) that states the problem, not the fix, from a section menu picked per ticket. |
 | `visualize-it` | new | auto | Draw a process or system as a Mermaid diagram: an HTML page when explaining, a Markdown block in the repo when documenting. |
 | `delegate-it` | `to-tickets` + `implement-spec` | typed | Split a large plan into tasks with blocking edges, then run implementer subagents across the ready tasks (each removes its `[TEMP-…]` lines before committing its task), then `review-it`. |
 | `debug-it` | `diagnosing-bugs` | auto | Build a failing feedback loop first, then reproduce, hypothesise, instrument, fix, regression-test. |
@@ -74,7 +75,7 @@ flowchart LR
   class proto,explore,plan,impl,review,deleg,dreview,pr work
 ```
 
-Anytime: debug-it · explain-it · summarize-it · visualize-it · research-it · handoff-it · retro-it
+Anytime: debug-it · explain-it · summarize-it · ticket-it · visualize-it · research-it · handoff-it · retro-it
 
 ## Repo layout
 
