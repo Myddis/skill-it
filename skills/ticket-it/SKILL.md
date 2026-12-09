@@ -11,18 +11,17 @@ Draft from what the user describes in the request; when they describe nothing, f
 
 ## Sections
 
-**Problem** always comes first. Add another section only when the source has real content for it; most tickets need two or three in all.
+Include only what the engineer needs to pick the ticket up: a section earns its place when, without it, they could not start or would build the wrong thing. **Problem** always comes first; add at most two more. Background the engineer finds in their first hour of work, and the investigation trail, stay in the chat.
 
 | Section | Include when | Holds |
 |---|---|---|
 | Problem | Always | What is wrong or missing, who it affects, why it matters. 1-3 sentences. |
-| Context | The reader needs background to see why it matters now | The situation that surfaced it, earlier decisions, related tickets. |
+| Context | Problem makes no sense without background | 1-2 lines. |
 | Steps to reproduce | A bug someone can trigger | Numbered steps, then **Expected** and **Actual**. |
-| Findings | Investigation already turned up facts | What was observed: errors, data, measurements, where it happens. |
-| Scope | The boundaries are not obvious from Problem | What the ticket covers, as outcomes. |
-| Out of scope | Something nearby could be mistaken as included | What it does not cover, one line each. |
-| Acceptance criteria | Done can be checked | Observable results a tester can verify, one bullet each. |
-| Open questions | A decision is needed before work starts | One question per bullet. |
+| Findings | A bug, and investigation turned up facts that change what gets built | Up to 3 observed facts: errors, data, where it happens. |
+| Acceptance criteria | Done is not obvious from Problem | Up to 3 observable results a tester can verify. |
+| Out of scope | Something nearby would otherwise get built too | 1-2 lines. |
+| Open questions | A decision blocks starting the work | One question per bullet. |
 
 ## Problem, not solution
 
@@ -31,9 +30,8 @@ Every line states what a user or system observes: behaviour, data, errors, outco
 ## Write
 
 - **Title**: under 10 words naming the problem or the wanted outcome, such as `Safari users cannot play DRM content`.
-- **Description**: one `##` heading per section, short bullets or 1-3 sentence paragraphs. Use only Markdown that Jira converts on paste: headings, bullet and numbered lists, bold, links, inline code and code blocks.
-- Cut every sentence the reader can do without.
+- **Description**: one `##` heading per section, short bullets or 1-3 sentence paragraphs, under 120 words in all. Use only Markdown that Jira converts on paste: headings, bullet and numbered lists, bold, links, inline code and code blocks.
 
 ## Hand over
 
-Show the title in one `text` code block and the description in one `markdown` code block fenced with four backticks, so code blocks inside it survive, ready to paste into Jira's Summary and Description fields. End after the description block.
+Before handing over, check the draft: at most three sections, under 120 words, no line about the fix. Then show the title in one `text` code block and the description in one `markdown` code block fenced with four backticks, so code blocks inside it survive, ready to paste into Jira's Summary and Description fields. End after the description block.

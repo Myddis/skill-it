@@ -220,7 +220,7 @@ Click a skill to see its full guide.
 <details>
 <summary><b><a href="./skills/ticket-it/SKILL.md">ticket-it</a></b>: Drafts a Jira ticket from what you describe or the chat so far.</summary>
 
-- **What it does:** Writes a short title and a Markdown description that state the problem, never the fix. Always opens with Problem, then adds only the sections the ticket needs: Context, Steps to reproduce, Findings, Scope, Out of scope, Acceptance criteria, Open questions.
+- **What it does:** Writes a short title and a Markdown description that state the problem, never the fix. Always opens with Problem, then adds at most two of Context, Steps to reproduce, Findings (bugs only), Acceptance criteria, Out of scope and Open questions: only what the engineer needs to pick it up. Under 120 words.
 - **When to use it:** You need a Jira ticket, story or bug report for something you described or discussed.
 - **How to start it:** Auto, or typed: `/skill-it:ticket-it`.
 - **What you get:** A title and a description in chat, each in its own code block, ready to paste into Jira.
