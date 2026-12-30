@@ -3,7 +3,7 @@ name: research-it
 description: Research a question against primary sources in a background agent and write up the cited findings. Use when the user wants a topic researched, needs facts about a library, API or tool before deciding, or wants reading legwork delegated.
 ---
 
-Start a **background agent** to do the research, so the main session keeps working while it reads. If the harness has no background agents, do the research inline.
+Start a **background agent** with a fresh context window to do the research, so the main session keeps working while it reads. If the harness has no background agents, do the research inline.
 
 Its brief:
 

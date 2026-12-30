@@ -84,9 +84,9 @@ flowchart LR
   end
   explore -.-> plan["plan-it"]
   proto -.-> plan
-  plan -->|fits one session| impl["implement-it<br/>build, clean, review"]
-  plan -->|too big| deleg["delegate-it<br/>build, commit, review"]
-  impl --> commit(["you check findings<br/>and commit"])
+  plan -->|fits one session| impl["implement-it<br/>build, review, fix"]
+  plan -->|too big| deleg["delegate-it<br/>build, review, fix"]
+  impl --> commit(["you check the diff<br/>and commit"])
   deleg --> check(["you check<br/>the branch"])
   commit --> pr["pr-it"]
   check --> pr
@@ -128,12 +128,12 @@ Click a skill to see its full guide.
 </details>
 
 <details>
-<summary><b><a href="./skills/implement-it/SKILL.md">implement-it</a></b>: Builds the plan, has it reviewed and cleaned, and leaves the changes for you to commit.</summary>
+<summary><b><a href="./skills/implement-it/SKILL.md">implement-it</a></b>: Builds the plan, has it reviewed, resolves the findings with you, and leaves the changes for you to commit.</summary>
 
-- **What it does:** Implements the plan, test-first where the repo has tests. Then removes the temporary lines it tagged, runs `review-it` in fresh subagents, and stops. It changes nothing in response to the review: findings and its own concerns go to you.
+- **What it does:** Implements the plan, test-first where the repo has tests. Then removes the temporary lines it tagged, and runs `review-it` in fresh subagents. It fixes the clear findings itself, asks you about the ones that need a decision, implements your answers, and stops.
 - **When to use it:** The plan fits in one agent session.
 - **How to start it:** Typed: `/skill-it:implement-it`, pointing at the plan.
-- **What you get:** Uncommitted changes, plus the review findings, its concerns, and what was cleaned up.
+- **What you get:** Uncommitted changes, plus what happened to each review finding and what was cleaned up.
 - **Works with:** `plan-it` (input), `tdd`, `review-it`, then `pr-it` after you commit.
 
 </details>
@@ -141,7 +141,7 @@ Click a skill to see its full guide.
 <details>
 <summary><b><a href="./skills/delegate-it/SKILL.md">delegate-it</a></b>: Splits a large plan into tasks and builds them in parallel with subagents.</summary>
 
-- **What it does:** Breaks the plan into small end-to-end tasks, each noting which tasks must finish first. Runs a subagent per ready task, each in its own git worktree. Each subagent cleans its work and commits it. Merges everything into one feature branch and reviews the result. Like `implement-it`, it changes nothing in response to the review: findings and concerns go to you.
+- **What it does:** Breaks the plan into small end-to-end tasks, each noting which tasks must finish first. Runs a subagent per ready task, each in its own git worktree. Each subagent cleans its work and commits it. Merges everything into one feature branch and reviews the result. Like `implement-it`, it fixes the clear findings, asks you about the rest, and implements your answers.
 - **When to use it:** The plan is too big for one agent session.
 - **How to start it:** Typed: `/skill-it:delegate-it`, pointing at the plan.
 - **What you get:** Task files in `docs/plans/<feature>/tasks/`, and a feature branch with one commit per task. Nothing is pushed. A report lists anything left for you to check.

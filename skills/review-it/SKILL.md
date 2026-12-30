@@ -14,8 +14,8 @@ Each axis runs in its own **fresh subagent**, so neither sees the other's findin
 
 Use what the user or calling skill named. Otherwise:
 
-- **Uncommitted changes exist:** review those. The diff is `git diff HEAD`, plus the new files listed by `git ls-files --others --exclude-standard`.
-- **Working tree is clean:** review the branch against its base. Find the default branch (`git symbolic-ref refs/remotes/origin/HEAD`, else `main` or `master`). The diff is `git diff <base>...HEAD`; the commits are `git log <base>..HEAD --oneline`.
+- **Default:** review everything since the branch left its base, committed and uncommitted together. The base is the default branch (`git symbolic-ref refs/remotes/origin/HEAD`, else `main` or `master`). The diff is `git diff --merge-base <base>`, plus the new files listed by `git ls-files --others --exclude-standard`; the commits are `git log <base>..HEAD --oneline`.
+- **Asked for the uncommitted changes only:** the diff is `git diff HEAD`, plus the same list of new files.
 
 Run the diff command once before going further. An empty diff or a ref that doesn't resolve stops the review here, with a message to the user.
 
@@ -43,15 +43,17 @@ Start both subagents together and wait for both reports. If the harness has no s
 - the diff command, the commit list (if any), and the list of new files
 - the list of standards files from step 3
 - the full text of BASELINE.md, pasted in (the subagent has no other access to it)
-- the brief: "Report every place the diff breaks a documented repo rule (cite the file and the rule) and every baseline issue you find (name it and quote the hunk). Mark each finding **hard** (a clear break of a documented rule) or **judgement call** (every baseline smell, and any rule that needs interpretation). A repo rule overrides the baseline. Skip anything a linter or formatter already enforces. Under 400 words."
+- the brief: "Report every place the diff breaks a documented repo rule (cite the file and the rule) and every baseline issue you find (name it and quote the hunk). Mark each finding **hard** (a clear break of a documented rule) or **judgement call** (every baseline smell, and any rule that needs interpretation). A repo rule overrides the baseline. Skip anything a linter or formatter already enforces."
 
 **Plan reviewer** receives:
 
 - the diff command, the commit list (if any), and the list of new files
 - the plan's path or contents
-- the brief: "Report (a) plan items missing or only partly built, (b) behaviour in the diff the plan didn't ask for, (c) plan items that look built but wrong. Quote the plan line for each finding. Under 400 words."
+- the brief: "Report (a) plan items missing or only partly built, (b) behaviour in the diff the plan didn't ask for, (c) plan items that look built but wrong. Quote the plan line for each finding."
 
 ## 5. Report
+
+The review ends with this report: leave the code as it is, and put open questions in the PR Response, addressed to the author. Only when `implement-it` or `delegate-it` called this skill do the findings go back to that skill, which resolves them with the user.
 
 Show the two reports under `## Standards` and `## Plan`, lightly cleaned, never merged or re-ranked: keeping the axes apart stops a pass on one from hiding a failure on the other.
 

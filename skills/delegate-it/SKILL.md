@@ -5,7 +5,7 @@ argument-hint: "Path to the plan, e.g. docs/plans/<slug>/plan.md"
 disable-model-invocation: true
 ---
 
-Build a plan too big for one session by splitting it into **tasks** and running **implementer subagents** across them in parallel. The end state is one feature branch holding one commit per task, reviewed, and not pushed.
+Build a plan too big for one session by splitting it into **tasks** and running **implementer subagents** across them in parallel. The end state is one feature branch holding one commit per task plus one for review fixes, reviewed, and not pushed.
 
 You are the coordinator. Talk to subagents through **context pointers** (the absolute paths of the plan, the task file, research notes, commits) rather than restating what those files say.
 
@@ -57,11 +57,12 @@ If the current branch is the default branch, create `<slug>` from it and use tha
 
 ## 5. Run the frontier
 
-The **frontier** is every task whose blockers are all done and that hasn't started. Start one implementer subagent per frontier task, in the background, each in its own git worktree on its own branch cut from the feature branch.
+The **frontier** is every task whose blockers are all done and that hasn't started. Start one implementer subagent per frontier task, with a fresh context window, in the background, each in its own git worktree on its own branch cut from the feature branch.
 
 Each implementer's brief:
 
 - the absolute paths of its task file and the plan
+- before starting, confirm the worktree is based on the feature branch's latest tip, and reset onto it if not
 - build exactly what the task file says; if the task or plan looks wrong, stop and report the concern rather than deciding
 - if the repo has a test setup, call the Skill tool with "tdd" and work test-first
 - tag every temporary line `[TEMP-<4 hex>]` in a comment on the same line
@@ -78,15 +79,29 @@ This step is done when every task is `done` or waiting on a concern.
 
 ## 6. Review
 
-Run the repo's full test suite on the feature branch. Then call the Skill tool with "review-it" on the feature branch against its base, passing the plan's path. Change nothing in response: the findings go to the user.
+Run the repo's full test suite on the feature branch. Then call the Skill tool with "review-it" on the feature branch against its base, passing the plan's path. Its findings are the input to step 7: leave out its PR Response and carry straight on.
 
-## 7. Report
+## 7. Resolve the findings
+
+Check each finding against the code, add the implementers' unresolved concerns, then sort them all:
+
+- **Clear fix:** a real problem with one sensible solution inside the plan's scope (a bug, a plan item missing or built wrong, a broken repo rule, a leftover). Fix it without asking.
+- **Needs a decision:** several sensible solutions, a change to the plan or its scope, a trade-off, or a judgement call you would not make for the user. Ask.
+- **Not a problem:** the code shows the finding is wrong. Drop it, and keep the reason for the report.
+
+Ask every decision before any fix starts, through the harness's question tool when it has one. One finding per question: say what is wrong and what it leads to, then give the concrete fixes as options, your recommendation first and marked "(Recommended)", and "Leave as is" last. With nothing to decide, skip the questions.
+
+When an answer changes what the plan says, update the plan file to match. When it unblocks a task, run that task as in step 5. Then hand the clear fixes and the user's answers to one implementer subagent with a fresh context window, briefed as in step 5, which commits them as one commit. Merge it and run the full test suite. Review once: the fixes do not start another review round.
+
+This step is done when every finding is fixed, left by the user's choice, or dropped with a reason, and the full test suite passes.
+
+## 8. Report
 
 Remove every worktree you created. Then report:
 
-- the feature branch and its commits, one per task
-- tasks waiting on a concern, with the concern
-- review-it's findings, both axes, as it reported them
+- the feature branch and its commits, one per task plus one for the review fixes
+- tasks still waiting on a concern, with the concern
+- every review finding, one line each: fixed (and how), left as is, or dropped (and why)
 - test results on the feature branch
 
 Nothing is pushed. Tell the user the next step: check the branch, then run `pr-it`, written in the form this skill was started with, plugin prefix included (`/skill-it:pr-it` in Claude Code).

@@ -9,7 +9,9 @@ Write a handoff document that lets a fresh agent, with none of this conversation
 
 Save it to the OS temp directory (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows), named `handoff-<topic>-<date>.md`, not inside the repo.
 
-Cover:
+Open the document with the date and time you wrote it, and tell the next agent that every claim was true then and may have changed: check any state (branches, PRs, issues) before acting on it.
+
+Then cover:
 
 - **Goal:** what the user is trying to achieve.
 - **State:** what is done, what is in progress, and what is left, as a short checklist.

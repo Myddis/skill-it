@@ -1,6 +1,6 @@
 ---
 name: implement-it
-description: Build a plan, have it reviewed and cleaned, and leave the changes uncommitted.
+description: Build a plan, have it reviewed, resolve the findings with you, and leave the changes uncommitted.
 argument-hint: "Path to the plan, e.g. docs/plans/<slug>/plan.md"
 disable-model-invocation: true
 ---
@@ -35,16 +35,29 @@ This step is done when the search finds nothing and those tests pass.
 
 Call the Skill tool with "review-it" on the uncommitted changes, passing the plan's path. Its reviewers run in fresh subagents, so they see the diff and the plan, never your reasoning.
 
-Change nothing in response. The findings go to the user, who decides what to act on.
+Its findings are the input to step 5: leave out its PR Response and carry straight on.
 
-## 5. Stop
+## 5. Resolve the findings
+
+Check each finding against the code, add your own concerns from building, then sort them all:
+
+- **Clear fix:** a real problem with one sensible solution inside the plan's scope (a bug, a plan item missing or built wrong, a broken repo rule, a leftover). Fix it without asking.
+- **Needs a decision:** several sensible solutions, a change to the plan or its scope, a trade-off, or a judgement call you would not make for the user. Ask.
+- **Not a problem:** the code shows the finding is wrong. Drop it, and keep the reason for the report.
+
+Ask every decision before changing any code, through the harness's question tool when it has one. One finding per question: say what is wrong and what it leads to, then give the concrete fixes as options, your recommendation first and marked "(Recommended)", and "Leave as is" last. With nothing to decide, skip the questions.
+
+Then implement the clear fixes and the user's answers in one go, working as in step 2. When an answer changes what the plan says, update the plan file to match. Finish by repeating step 3 and running the full test suite. Review once: the fixes do not start another review round.
+
+This step is done when every finding is fixed, left by the user's choice, or dropped with a reason, and the full test suite passes.
+
+## 6. Stop
 
 Leave everything uncommitted: the user commits. Report:
 
 - what was built, in a few lines
 - test results (the full-suite command and its outcome)
-- review-it's findings, both axes, as it reported them
-- your own concerns: anything in the plan that looked risky, unclear or wrong while building
-- the tagged lines and files removed in step 3
+- every review finding and concern of your own, one line each: fixed (and how), left as is, or dropped (and why)
+- the tagged lines and files removed
 
 Then tell the user the next step: review the diff, commit, and run `pr-it`, written in the form this skill was started with, plugin prefix included (`/skill-it:pr-it` in Claude Code).
