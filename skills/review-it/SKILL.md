@@ -57,7 +57,7 @@ Show the two reports under `## Standards` and `## Plan`, lightly cleaned, never 
 
 Follow them with one line: the number of findings on each axis and the worst finding within each.
 
-End with `## PR Response`: one comment the user pastes into the PR as is, written inside a single ` ```markdown ` fence so the raw markdown survives copying. It carries every finding that asks something of the author, each in exactly one group:
+End with `## PR Response`: one comment per PR that the user pastes into that PR as is, written inside a single ` ```markdown ` fence so the raw markdown survives copying. It carries every finding that asks something of the author, each in exactly one group:
 
 - **Should fix before merge:** a bug, a plan item missing or built wrong, or a **hard** rule break.
 - **Worth discussing:** a question for the author or product owner: an unconfirmed assumption, a design choice, or behaviour the plan didn't ask for that carries a risk.
@@ -86,6 +86,7 @@ One short paragraph to the author: the problem, its effect, then the fix or the 
 ```
 ````
 
+- When the review covers several PRs, give each its own `## PR Response: <repo>#<number>` heading and fence. Each comment stands alone: only the findings its PR's author must act on, numbered from 1, with paths relative to its repo. A finding that several PRs must act on goes in each of them, worded for that PR. A PR without findings gets a line saying so in place of a fence.
 - Open with one line to the author, then the groups.
 - Number straight through all groups, and leave out an empty group.
 - Put the location on its own italic line: the full repo path the first time a file appears, the file name alone after that, `_a.ts:39 and b.ts:23_` for several, `_Same file, line 37_` for the previous item's file.
